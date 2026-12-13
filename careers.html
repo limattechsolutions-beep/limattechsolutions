@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Careers | LIMATtech Solutions</title>
+
+    <!-- Main Website CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Careers Page CSS -->
+    <link rel="stylesheet" href="careers.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="careers-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="header">
+
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <img class="brand-logo" src="images/limattech-logo.jpg" alt="LIMATtech Solutions">
+            </a>
+
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="collections.html">Collections</a>
+                <a href="careers.html" class="active">Careers</a>
+                <a href="index.html#contact" class="contact-btn">Contact</a>
+            </div>
+
+            <button class="menu-icon" id="menuIcon" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= CAREERS SECTION ================= -->
+
+    <section class="careers-section">
+
+        <!-- Heading -->
+
+        <div class="careers-heading">
+            <h1>Careers</h1>
+            <p>Grow your career while building technology that makes a difference.</p>
+        </div>
+
+        <div class="careers-intro">
+            <h2>Build what’s next with LIMATtech</h2>
+            <p>We value curiosity, thoughtful problem-solving and a commitment to doing great work. If you’re interested in working with us, tell us about your experience and the kind of opportunities you’re looking for.</p>
+        </div>
+
+        <!-- Main Content -->
+
+        <div class="careers-container">
+
+            <!-- Left Content -->
+
+            <div class="careers-content">
+
+                <h2>Why join our team?</h2>
+
+                <ul class="career-benefits">
+
+                    <li>
+                        <i class="fas fa-check" aria-hidden="true"></i>
+                        <span>Innovative Work Environment</span>
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check" aria-hidden="true"></i>
+                        <span>Learning & Growth Opportunities</span>
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check" aria-hidden="true"></i>
+                        <span>Supportive Team Culture</span>
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check" aria-hidden="true"></i>
+                        <span>Competitive Benefits</span>
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <!-- Right Side Image -->
+
+            <div class="careers-image" aria-label="Career growth at LIMATtech">
+                <img src="images/Teamwork Climb to Success (1).png" alt="A person climbing toward a flag on a mountain">
+            </div>
+
+        </div>
+
+        <aside class="careers-contact">
+            <div>
+                <h2>Let’s start a Journey</h2>
+                <p>For general career and job applications, share your profile. For internship opportunities, start a separate application below.</p>
+            </div>
+            <div class="career-actions">
+            <button type="button" class="apply-btn internship-open" aria-controls="internship-application" aria-expanded="false">Let's Start a Journey <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+        </aside>
+
+        <section class="internship-panel" id="internship-application" aria-labelledby="internship-title" hidden>
+            <div class="internship-heading">
+                <div>
+                    <p class="internship-kicker">INTERNSHIP OPPORTUNITIES</p>
+                    <h2 id="internship-title">Start Your Internship Journey with Limattech</h2>
+                    <p>Are you a student, recent graduate, or aspiring professional looking to gain real-world experience? Join Limattech as an intern and explore opportunities to learn, develop your skills, and work on practical projects. Tell us about yourself and your area of interest.</p>
+                </div>
+                <button type="button" class="internship-close" aria-label="Close internship application"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <form id="internshipForm" enctype="multipart/form-data">
+                <div class="internship-grid">
+                    <label>Full Name <span>*</span><input name="fullName" autocomplete="name" required></label>
+                    <label>Email Address <span>*</span><input type="email" name="email" autocomplete="email" required></label>
+                    <label>Mobile Number <span>*</span><input type="tel" name="mobile" autocomplete="tel" required></label>
+                    <label>Current Location <span>*</span><input name="location" required></label>
+                    <label>College / University Name <span>*</span><input name="college" required></label>
+                    <label>Degree / Course <span>*</span><input name="degree" required></label>
+                    <label>Current Year of Study <span>*</span><input name="studyYear" required></label>
+                    <label>Internship Domain <span>*</span><select name="domain" required><option value="">Choose a domain</option><option>Web Development</option><option>Software Development</option><option>Data Analytics</option><option>Data Science</option><option>UI/UX Design</option><option>Digital Marketing</option><option>Business Development</option><option>Other</option></select></label>
+                    <label>Technical Skills <span>*</span><textarea name="technicalSkills" rows="3" required></textarea></label>
+                    <label>Internship Duration <span>*</span><select name="duration" required><option value="">Choose duration</option><option>1 Month</option><option>2 Months</option><option>3 Months</option><option>6 Months</option><option>Other</option></select></label>
+                    <label>Internship Type <span>*</span><select name="internshipType" required><option value="">Choose type</option><option>Online</option><option>Offline</option><option>Hybrid</option></select></label>
+                    <label>Resume Upload (PDF only) <span>*</span><input type="file" name="resume" accept="application/pdf,.pdf" required></label>
+                    <label>LinkedIn Profile <small>(Optional)</small><input type="url" name="linkedin" placeholder="https://"></label>
+                    <label>GitHub / Portfolio Link <small>(Optional)</small><input type="url" name="portfolio" placeholder="https://"></label>
+                    <label class="internship-full">Why do you want to join Limattech? <span>*</span><textarea name="motivation" rows="4" required></textarea></label>
+                </div>
+                <div class="internship-submit-row"><button type="submit" class="apply-btn internship-submit">Submit Internship Application</button><p class="internship-status" role="status" aria-live="polite"></p></div>
+            </form>
+        </section>
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <p class="copyright">© 2026 LIMATtech Solutions. All Rights Reserved.</p>
+
+            <div class="footer-social">
+                <a href="mailto:limattechsolutions@gmail.com" aria-label="Email LIMATtech">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= MOBILE NAVBAR SCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>

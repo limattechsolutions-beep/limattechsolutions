@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connect with LIMATtech about funding, investment, software development, and career opportunities.">
+    <title>Contact | LIMATtech Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo" aria-label="LIMATtech Solutions home">
+            <img class="brand-logo" src="images/limattech-logo.jpg" alt="">
+            <span class="logo-text">LIMAT<span>tech</span><small>solutions</small></span>
+        </a>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="careers.html">Careers</a><a href="index.html#contact" class="contact-btn">Contact</a>
+        </div>
+        <button class="menu-icon" id="menuIcon" type="button" aria-label="Open navigation menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    </nav>
+</header>
+
+<main class="contact-page">
+    <section class="contact-intro">
+        <p class="eyebrow">LET'S CONNECT</p>
+        <h1>Opportunities begin<br>with a <span>conversation.</span></h1>
+        <p>Tell us where you want to go. We’re ready to explore funding, investment, software projects, and careers with you.</p>
+    </section>
+    <section class="opportunity-grid" aria-label="Ways to work with LIMATtech">
+        <article class="opportunity-card">
+            <div class="opportunity-icon"><i class="fas fa-hand-holding-dollar" aria-hidden="true"></i></div>
+            <p class="card-kicker">FUNDING SUPPORT</p>
+            <h2>Have a Business Idea? Let's Help You Get Funded.</h2>
+            <p>Do you have a strong business idea, startup concept, or an existing business that needs financial support? Limattech provides an opportunity to connect business-minded individuals with potential funding opportunities. Share your business vision and funding requirements with us.</p>
+            <button class="primary-btn form-open" type="button" data-form="funding-form">Apply for Funding <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+        </article>
+        <article class="opportunity-card">
+            <div class="opportunity-icon blue"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+            <p class="card-kicker">INVESTMENT &amp; SOFTWARE</p>
+            <h2>Have an Idea, Investment, or Project? Let's Build It Together.</h2>
+            <p>Are you looking to invest in a promising opportunity? Do you have an innovative project idea or a business that needs custom software solutions? Limattech welcomes investors, entrepreneurs, and businesses interested in developing innovative products, digital platforms, websites, applications, and business management software. Tell us what you have in mind, and let's explore the possibilities together.</p>
+            <button class="primary-btn form-open" type="button" data-form="enquiry-form">Explore Opportunities <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+        </article>
+        <article class="opportunity-card">
+            <div class="opportunity-icon"><i class="fas fa-people-group" aria-hidden="true"></i></div>
+            <p class="card-kicker">CAREER OPPORTUNITIES</p>
+            <h2>Want to Work With Limattech?</h2>
+            <p>Are you passionate about technology, innovation, and business development? Would you like to become part of the Limattech team? We welcome talented individuals who are interested in learning, growing, and contributing to our company's journey. Share your profile and career interests with us.</p>
+            <button class="primary-btn form-open" type="button" data-form="career-form">Join Our Team <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+        </article>
+    </section>
+
+    <div class="device-notice" id="mobileApplicationNotice" role="status" aria-live="polite" tabindex="-1" hidden>
+        <span class="device-notice-icon" aria-hidden="true"><i class="fas fa-laptop"></i></span>
+        <div>
+            <p class="card-kicker">APPLICATION ACCESS</p>
+            <p class="device-notice-message">Please access this application from a laptop or tablet to continue.</p>
+        </div>
+    </div>
+
+    <section class="forms-area" aria-label="Contact forms">
+        <div class="form-panel" id="funding-form" hidden>
+            <div class="form-heading"><div><p class="card-kicker">FUNDING SUPPORT</p><h2>Funding application</h2><p>Fields marked required must be completed.</p></div><button class="form-close" type="button" aria-label="Close funding application"><i class="fas fa-xmark"></i></button></div>
+            <form data-submission="funding application" enctype="multipart/form-data">
+                <input type="hidden" name="startedAt">
+                <div class="form-honeypot" aria-hidden="true"><label>Leave this field empty<input name="websiteFax" type="text" tabindex="-1" autocomplete="off"></label></div>
+                <div class="form-grid">
+                    <label>Full Name <span>*</span><input name="fullName" autocomplete="name" required></label>
+                    <label>Email Address <span>*</span><input type="email" name="email" autocomplete="email" required></label>
+                    <label>Mobile Number <span>*</span><input type="tel" name="mobile" autocomplete="tel" required></label>
+                    <label>Company / Startup Name <span>*</span><input name="companyName" required></label>
+                    <label>Business Category <span>*</span><input name="businessCategory" required></label>
+                    <label>Business Location <span>*</span><input name="businessLocation" required></label>
+                    <label>Total Funding Required <span>*</span><input name="fundingRequired" required></label>
+                    <label>Current Business Stage <span>*</span><select name="businessStage" required><option value="">Choose stage</option><option>Idea</option><option>Startup</option><option>Existing Business</option></select></label>
+                    <label class="full-width">Business Idea / Description <span>*</span><textarea name="businessDescription" rows="4" required></textarea></label>
+                    <label class="full-width">Expected Use of Funds <span>*</span><textarea name="useOfFunds" rows="3" required></textarea></label>
+                    <label class="full-width">Website / Social Media Link <small>(Optional)</small><input type="url" name="website" placeholder="https://"></label>
+                    <label class="full-width">Additional Information <small>(Optional)</small><textarea name="additionalInformation" rows="3"></textarea></label>
+                </div>
+                <div class="form-actions"><button class="primary-btn submit-button" type="submit">Submit Funding Application</button><p class="form-status" role="status" aria-live="polite"></p></div>
+            </form>
+        </div>
+
+        <div class="form-panel" id="enquiry-form" hidden>
+            <div class="form-heading"><div><p class="card-kicker">INVESTMENT &amp; SOFTWARE</p><h2>Investor &amp; project enquiry</h2><p>Fields marked required must be completed.</p></div><button class="form-close" type="button" aria-label="Close investor and project enquiry"><i class="fas fa-xmark"></i></button></div>
+            <form data-submission="investor and project enquiry">
+                <input type="hidden" name="startedAt">
+                <div class="form-honeypot" aria-hidden="true"><label>Leave this field empty<input name="websiteFax" type="text" tabindex="-1" autocomplete="off"></label></div>
+                <div class="form-grid">
+                    <label>Full Name <span>*</span><input name="fullName" autocomplete="name" required></label>
+                    <label>Email Address <span>*</span><input type="email" name="email" autocomplete="email" required></label>
+                    <label>Mobile Number <span>*</span><input type="tel" name="mobile" autocomplete="tel" required></label>
+                    <label>Company / Organization Name <span>*</span><input name="organizationName" required></label>
+                    <label>Your Interest <span>*</span><select name="interest" required><option value="">Choose interest</option><option>Investor</option><option>Project Owner</option><option>Software Development</option></select></label>
+                    <label>Investment Budget <small>(If applicable)</small><input name="investmentBudget"></label>
+                    <label>Project / Business Name <span>*</span><input name="projectName" required></label>
+                    <label>What Do You Need? <span>*</span><select name="need" required><option value="">Choose a service</option><option>Investment</option><option>Website</option><option>Mobile App</option><option>Custom Software</option><option>Business Solutions</option><option>Other</option></select></label>
+                    <label class="full-width">Project Description <span>*</span><textarea name="projectDescription" rows="4" required></textarea></label>
+                    <label>Expected Timeline <span>*</span><input name="timeline" required></label>
+                    <label>Additional Requirements <small>(Optional)</small><textarea name="additionalRequirements" rows="3"></textarea></label>
+                </div>
+                <div class="form-actions"><button class="primary-btn submit-button" type="submit">Submit Enquiry</button><p class="form-status" role="status" aria-live="polite"></p></div>
+            </form>
+        </div>
+
+        <div class="form-panel" id="career-form" hidden>
+            <div class="form-heading"><div><p class="card-kicker">CAREER OPPORTUNITIES</p><h2>Career application</h2><p>Fields marked required must be completed.</p></div><button class="form-close" type="button" aria-label="Close career application"><i class="fas fa-xmark"></i></button></div>
+            <form data-submission="career application" enctype="multipart/form-data">
+                <input type="hidden" name="startedAt">
+                <div class="form-honeypot" aria-hidden="true"><label>Leave this field empty<input name="websiteFax" type="text" tabindex="-1" autocomplete="off"></label></div>
+                <div class="form-grid">
+                    <label>Full Name <span>*</span><input name="fullName" autocomplete="name" required></label>
+                    <label>Email Address <span>*</span><input type="email" name="email" autocomplete="email" required></label>
+                    <label>Mobile Number <span>*</span><input type="tel" name="mobile" autocomplete="tel" required></label>
+                    <label>Current Location <span>*</span><input name="location" required></label>
+                    <label>Educational Qualification <span>*</span><input name="qualification" required></label>
+                    <label>Position Applying For <span>*</span><input name="position" required></label>
+                    <label>Experience Level <span>*</span><select name="experience" required><option value="">Choose experience</option><option>Fresher</option><option>Experienced</option></select></label>
+                    <label>Resume Upload (PDF) <span>*</span><input type="file" name="resume" accept="application/pdf,.pdf" required></label>
+                    <label class="full-width">Skills <span>*</span><textarea name="skills" rows="3" required></textarea></label>
+                    <label>LinkedIn Profile <small>(Optional)</small><input type="url" name="linkedin" placeholder="https://"></label>
+                    <label>Portfolio / GitHub Link <small>(Optional)</small><input type="url" name="portfolio" placeholder="https://"></label>
+                    <label class="full-width">Additional Message <small>(Optional)</small><textarea name="message" rows="3"></textarea></label>
+                </div>
+                <div class="form-actions"><button class="primary-btn submit-button" type="submit">Submit Application</button><p class="form-status" role="status" aria-live="polite"></p></div>
+            </form>
+        </div>
+    </section>
+    <iframe id="appsScriptSubmissionBridge" class="apps-script-bridge" title="Secure form submission bridge" aria-hidden="true" tabindex="-1"></iframe>
+</main>
+<footer class="footer"><p>© 2026 LIMATtech Solutions. All Rights Reserved.</p></footer>
+<script src="script.js"></script>
+<script src="submission-counter.js"></script>
+<script src="contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base target="_top">
+</head>
+<body>
+    <script>
+        const SITE_ORIGIN = <?!= JSON.stringify(SITE_ORIGIN) ?>;
+
+        function sendResult(nonce, result) {
+            window.top.postMessage({
+                type: "limattech-submission-result",
+                nonce: nonce,
+                result: result
+            }, SITE_ORIGIN);
+        }
+
+        window.addEventListener("message", function (event) {
+            if (event.origin !== SITE_ORIGIN || event.source !== window.top) return;
+
+            const message = event.data;
+            if (!message || message.type !== "limattech-submit" || typeof message.nonce !== "string") return;
+
+            google.script.run
+                .withSuccessHandler(function (result) {
+                    sendResult(message.nonce, result);
+                })
+                .withFailureHandler(function () {
+                    sendResult(message.nonce, {
+                        ok: false,
+                        message: "We couldn’t send your application. Please try again later or email limattechsolutions@gmail.com."
+                    });
+                })
+                .submitWebsiteForm(message.payload);
+        });
+
+        window.top.postMessage({ type: "limattech-bridge-ready" }, SITE_ORIGIN);
+    </script>
+</body>
+</html>

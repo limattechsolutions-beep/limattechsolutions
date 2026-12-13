@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website Portfolio | LIMATtech Solutions</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="collections.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="header">
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <img class="brand-logo" src="images/limattech-logo.jpg" alt="LIMATtech Solutions">
+        </a>
+
+        <div class="nav-menu" id="navMenu">
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="collections.html" class="active">Collections</a>
+            <a href="careers.html">Careers</a>
+            <a href="index.html#contact" class="contact-btn">Contact</a>
+
+        </div>
+
+        <button class="menu-icon" id="menuIcon" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- COLLECTIONS HERO -->
+
+<section class="collections-banner">
+
+    <div class="collections-banner-content">
+
+        <p class="eyebrow">LIMATTECH PORTFOLIO</p>
+        <h1>Websites <span>we've built</span></h1>
+
+        <p>
+            A selection of digital experiences designed and developed for our clients.
+        </p>
+        <button class="primary-btn project-modal-trigger" id="openProjectDialog" type="button" aria-haspopup="dialog">
+            Start a project <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </button>
+
+    </div>
+
+</section>
+
+<dialog class="project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
+    <div class="project-dialog-content">
+        <div class="project-dialog-heading">
+            <div>
+                <p class="eyebrow">LIMATTECH</p>
+                <h2 id="projectDialogTitle">START A PROJECT</h2>
+                <p>Tell us about your project. Share your details and let's discuss how we can work together.</p>
+            </div>
+            <button class="project-dialog-close" id="closeProjectDialog" type="button" aria-label="Close project form">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <form class="project-inquiry-form" id="projectInquiryForm">
+            <label for="projectInquiryName">Name</label>
+            <input id="projectInquiryName" name="name" type="text" autocomplete="name" required>
+
+            <label for="projectInquiryEmail">Email Address</label>
+            <input id="projectInquiryEmail" name="email" type="email" autocomplete="email" required>
+
+            <label for="projectInquiryDescription">Project Description</label>
+            <textarea id="projectInquiryDescription" name="description" rows="5" required></textarea>
+
+            <div class="project-inquiry-actions">
+                <p class="project-inquiry-status" id="projectInquiryStatus" role="status" aria-live="polite"></p>
+                <button class="primary-btn project-inquiry-submit" type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+
+<section class="portfolio-section" aria-labelledby="portfolio-title">
+    <div class="portfolio-summary">
+        <div>
+            <p class="eyebrow">SELECTED WORK</p>
+            <h2 id="portfolio-title">Our website portfolio</h2>
+            <p>Explore the websites LIMATtech Solutions has delivered.</p>
+        </div>
+        <div class="project-count" aria-live="polite">
+            <strong id="projectCount">0</strong>
+            <span>websites developed</span>
+        </div>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid" aria-live="polite"></div>
+    <p class="portfolio-status" id="portfolioStatus" role="status" aria-live="polite" hidden></p>
+    <div class="portfolio-empty" id="portfolioEmpty">
+        <span class="empty-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
+        <h3>Our portfolio is growing</h3>
+        <p>We’re preparing our project showcases. Contact us to discuss your website idea or ask about our recent work.</p>
+        <a class="primary-btn" href="tel:+919025336009">Call Me <i class="fas fa-phone" aria-hidden="true"></i></a>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 LIMATtech Solutions. All Rights Reserved.
+    </p>
+
+    <div class="social-links">
+
+        <a href="mailto:limattechsolutions@gmail.com" aria-label="Email LIMATtech">
+            <i class="fas fa-envelope"></i>
+        </a>
+
+    </div>
+
+
+</footer>
+
+
+<script src="script.js"></script>
+<script src="collections-data.js"></script>
+<script src="collections.js"></script>
+
+</body>
+</html>

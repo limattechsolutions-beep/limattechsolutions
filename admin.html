@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Temporary LIMATtech collections and team management demo.">
+    <meta name="description" content="Secure administration for shared LIMATtech team and portfolio content.">
     <title>Admin Panel | LIMATtech Solutions</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="team.css">
@@ -16,20 +16,28 @@
     <header class="header">
         <nav class="admin-navbar">
             <div class="logo" aria-label="LIMATtech Solutions">
-                              git init
-                git status
-                # Review the files and make sure no secrets or private files are included.
-                git add .
-                git commit -m "Initial website"
-                git branch -M main
-                git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-                git push -u origin main  <img class="brand-logo" src="images/limattech-logo.jpg" alt="LIMATtech Solutions">
+                <img class="brand-logo" src="images/limattech-logo.jpg" alt="LIMATtech Solutions">
             </div>
             <a href="index.html" class="admin-back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Website</a>
+            <button class="admin-secondary-button admin-logout-button" id="adminLogoutButton" type="button" hidden>Sign out</button>
         </nav>
     </header>
 
     <main class="admin-page">
+        <section class="admin-login admin-panel" id="adminLoginPanel" aria-labelledby="adminLoginTitle">
+            <p class="admin-eyebrow">LIMATTECH WEBSITE</p>
+            <h1 id="adminLoginTitle">Admin <span>Sign in</span></h1>
+            <p>Sign in to manage shared website content.</p>
+            <form id="adminLoginForm">
+                <label class="admin-field" for="adminPassword">
+                    <span>Admin password</span>
+                    <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <button class="primary-btn admin-submit" id="adminLoginButton" type="submit">Sign in</button>
+                <p class="admin-login__status" id="adminLoginStatus" role="status" aria-live="polite" hidden></p>
+            </form>
+        </section>
+
         <section class="admin-view admin-dashboard" id="adminDashboard" aria-labelledby="adminTitle">
             <p class="admin-eyebrow">LIMATTECH WEBSITE</p>
             <h1 id="adminTitle" tabindex="-1">Admin <span>Panel</span></h1>
@@ -50,10 +58,18 @@
 
         <aside class="admin-notice" role="note">
             <i class="fas fa-circle-info" aria-hidden="true"></i>
-            <p><strong>Temporary demo storage:</strong> Content and uploaded images are saved only in this browser’s local storage. They are not uploaded or shared with other visitors/devices and may be cleared by the browser. This page has no administrator authentication. Backend integration is still required for production.</p>
+            <p><strong>Shared website content:</strong> Changes are stored online and appear to all visitors. Keep your admin password private.</p>
         </aside>
 
         <p class="admin-status" id="adminStatus" role="status" aria-live="polite" hidden></p>
+        <aside class="admin-import-notice" id="legacyImportNotice" hidden>
+            <div>
+                <strong>Browser data available to import</strong>
+                <p id="legacyImportDetails"></p>
+            </div>
+            <button class="admin-secondary-button" id="importLegacyButton" type="button">Import once</button>
+            <p class="admin-status" id="legacyImportStatus" role="status" aria-live="polite" hidden></p>
+        </aside>
 
         <section class="admin-view admin-management-view" id="collectionsManagement" aria-labelledby="collectionsManagementTitle" hidden>
             <div class="admin-view-heading">
@@ -129,7 +145,7 @@
                         <p class="admin-kicker">CURRENT PROJECTS</p>
                         <h2 id="projectsTitle">Projects <span id="projectCountAdmin">(0)</span></h2>
                     </div>
-                    <button class="admin-secondary-button" id="resetProjectsButton" type="button"><i class="fas fa-rotate-left" aria-hidden="true"></i> Reset demo data</button>
+                    <button class="admin-secondary-button" id="resetProjectsButton" type="button"><i class="fas fa-rotate-left" aria-hidden="true"></i> Reset portfolio</button>
                 </div>
                 <div class="admin-member-list" id="projectList" aria-live="polite"></div>
             </section>
@@ -197,7 +213,7 @@
                     <h2 id="membersTitle">Team members <span id="memberCount">(0)</span></h2>
                 </div>
                 <button class="admin-secondary-button admin-reset-button" id="resetDemoButton" type="button">
-                    <i class="fas fa-rotate-left" aria-hidden="true"></i> Reset sample data
+                    <i class="fas fa-rotate-left" aria-hidden="true"></i> Restore sample team
                 </button>
             </div>
             <div class="admin-member-list" id="memberList" aria-live="polite"></div>
@@ -216,12 +232,15 @@
     </footer>
 
     <script src="submission-counter.js"></script>
+    <script src="api-client.js"></script>
+    <script src="admin-auth.js"></script>
     <script src="team-data.js"></script>
     <script src="team.js"></script>
     <script src="collections-data.js"></script>
     <script src="collections.js"></script>
     <script src="admin.js"></script>
     <script src="admin-dashboard.js"></script>
+    <script src="admin-import.js"></script>
 </body>
 </html>
 //fff

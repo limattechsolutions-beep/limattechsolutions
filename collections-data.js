@@ -2,7 +2,6 @@
     "use strict";
 
     const STORAGE_KEY = "limat-portfolio-projects-demo-v1";
-    const SAMPLE_PROJECTS = [];
 
     function isSafeLink(link) {
         if (!link || typeof link.url !== "string" || !link.url.trim()) {
@@ -35,53 +34,66 @@
                 return typeof achievement === "string" && achievement.trim();
             }) &&
             typeof project.image === "string" &&
-            (project.image.startsWith("images/") ||
-                /^data:image\/(?:jpeg|png|webp);base64,/i.test(project.image))
+            (project.image.startsWith("/images/") ||
+                /^\/api\/media\/[0-9a-f-]{36}$/i.test(project.image))
         );
     }
 
     function validateProjects(projects) {
         if (!Array.isArray(projects) || !projects.every(isProject)) {
-            throw new Error("Portfolio project data is invalid. Please reset the demo data or check the saved entries.");
+            throw new Error("Portfolio data returned by the content service is invalid.");
         }
 
         const ids = projects.map(function (project) { return project.id; });
         if (new Set(ids).size !== ids.length) {
-            throw new Error("Portfolio project data contains duplicate IDs. Please reset the demo data.");
+            throw new Error("Portfolio data contains duplicate IDs.");
         }
     }
 
-    function saveProjects(projects) {
-        validateProjects(projects);
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
-        window.dispatchEvent(new CustomEvent("limat:projects-updated"));
-    }
-
-    function getProjects() {
-        const saved = window.localStorage.getItem(STORAGE_KEY);
-        if (saved === null) {
-            saveProjects(SAMPLE_PROJECTS);
-            return [];
-        }
-
-        let projects;
-        try {
-            projects = JSON.parse(saved);
-        } catch (error) {
-            throw new Error("Saved portfolio data could not be read. Please reset the demo data.");
-        }
-
+    async function getProjects() {
+        const projects = await window.LimatApi.request("/api/projects");
         validateProjects(projects);
         return projects;
     }
 
-    function resetProjects() {
-        saveProjects(SAMPLE_PROJECTS);
+    async function saveProject(project, editing) {
+        const path = editing ? "/api/admin/projects/" + encodeURIComponent(project.id) : "/api/admin/projects";
+        const result = await window.LimatApi.request(path, {
+            method: editing ? "PUT" : "POST",
+            body: JSON.stringify(project)
+        });
+        return result.project;
+    }
+
+    async function deleteProject(id) {
+        await window.LimatApi.request("/api/admin/projects/" + encodeURIComponent(id), {
+            method: "DELETE"
+        });
+    }
+
+    async function resetProjects() {
+        const result = await window.LimatApi.request("/api/admin/projects/reset", { method: "POST" });
+        validateProjects(result.projects);
+        return result.projects;
+    }
+
+    function readLegacyProjects() {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved === null) return [];
+        try {
+            const projects = JSON.parse(saved);
+            if (!Array.isArray(projects)) throw new Error("not-an-array");
+            return projects;
+        } catch (error) {
+            throw new Error("The saved browser project data could not be read. Keep this browser data and contact support before importing.");
+        }
     }
 
     window.LimatProjectStore = Object.freeze({
         getProjects: getProjects,
-        saveProjects: saveProjects,
-        resetProjects: resetProjects
+        saveProject: saveProject,
+        deleteProject: deleteProject,
+        resetProjects: resetProjects,
+        readLegacyProjects: readLegacyProjects
     });
 }());

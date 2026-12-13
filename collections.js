@@ -198,47 +198,51 @@ function createProjectCard(project) {
 
 window.LimatPortfolioUI = Object.freeze({ createCard: createProjectCard });
 
-function renderPortfolio() {
+let portfolioRenderRequest = 0;
+async function renderPortfolio() {
     if (!portfolioGrid || !portfolioEmpty || !projectCount) {
         return;
     }
 
+    const requestId = ++portfolioRenderRequest;
     portfolioGrid.replaceChildren();
-    let portfolioProjects;
+    portfolioEmpty.hidden = true;
+    projectCount.textContent = "0";
+    if (portfolioStatus) {
+        portfolioStatus.textContent = "Loading projects…";
+        portfolioStatus.hidden = false;
+        portfolioStatus.classList.remove("portfolio-status--error");
+    }
+
     try {
-        portfolioProjects = window.LimatProjectStore.getProjects();
+        const portfolioProjects = await window.LimatProjectStore.getProjects();
+        if (requestId !== portfolioRenderRequest) return;
+
+        if (portfolioStatus) {
+            portfolioStatus.textContent = "";
+            portfolioStatus.hidden = true;
+        }
+        portfolioProjects.forEach(function (project) {
+            const card = createProjectCard(project);
+            if (card) {
+                portfolioGrid.appendChild(card);
+            }
+        });
+
+        const totalProjects = portfolioGrid.children.length;
+        projectCount.textContent = String(totalProjects);
+        portfolioEmpty.hidden = totalProjects > 0;
     } catch (error) {
+        if (requestId !== portfolioRenderRequest) return;
         if (portfolioStatus) {
             portfolioStatus.textContent = error.message;
             portfolioStatus.hidden = false;
+            portfolioStatus.classList.add("portfolio-status--error");
         }
         portfolioEmpty.hidden = true;
         projectCount.textContent = "0";
         console.error("Portfolio projects could not be loaded.", error);
-        return;
     }
-
-    if (portfolioStatus) {
-        portfolioStatus.textContent = "";
-        portfolioStatus.hidden = true;
-    }
-    portfolioProjects.forEach(function (project) {
-        const card = createProjectCard(project);
-        if (card) {
-            portfolioGrid.appendChild(card);
-        }
-    });
-
-    const totalProjects = portfolioGrid.children.length;
-    projectCount.textContent = String(totalProjects);
-    portfolioEmpty.hidden = totalProjects > 0;
 }
-
-window.addEventListener("storage", function (event) {
-    if (event.key === "limat-portfolio-projects-demo-v1") {
-        renderPortfolio();
-    }
-});
-window.addEventListener("limat:projects-updated", renderPortfolio);
 
 renderPortfolio();

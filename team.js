@@ -74,9 +74,17 @@
         status.classList.add("team-status--error");
     }
 
-    function renderTeam() {
+    let renderRequest = 0;
+    async function renderTeam() {
+        const requestId = ++renderRequest;
+        teamContainer.replaceChildren();
+        status.classList.remove("team-status--error");
+        status.textContent = "Loading team members…";
+        status.hidden = false;
+
         try {
-            const members = window.LimatTeamStore.getMembers();
+            const members = await window.LimatTeamStore.getMembers();
+            if (requestId !== renderRequest) return;
             const cards = members.map(createTeamCard);
             teamContainer.replaceChildren.apply(teamContainer, cards);
             status.hidden = true;
@@ -88,15 +96,10 @@
                 status.hidden = false;
             }
         } catch (error) {
+            if (requestId !== renderRequest) return;
             showError(error.message);
         }
     }
 
-    window.addEventListener("storage", function (event) {
-        if (event.key === "limat-team-members-demo-v1") {
-            renderTeam();
-        }
-    });
-    window.addEventListener("limat:team-updated", renderTeam);
     renderTeam();
 }());

@@ -41,53 +41,66 @@
             typeof member.designation === "string" && member.designation.trim() &&
             typeof member.description === "string" && member.description.trim() &&
             typeof member.image === "string" &&
-            (member.image.startsWith("images/") ||
-                /^data:image\/(?:jpeg|png|webp);base64,/i.test(member.image))
+            (member.image.startsWith("/images/") ||
+                /^\/api\/media\/[0-9a-f-]{36}$/i.test(member.image))
         );
     }
 
     function validateMembers(members) {
         if (!Array.isArray(members) || !members.every(isMember)) {
-            throw new Error("Team member data is invalid. Please reset the demo data or check the saved entries.");
+            throw new Error("Team data returned by the content service is invalid.");
         }
 
         const ids = members.map(function (member) { return member.id; });
         if (new Set(ids).size !== ids.length) {
-            throw new Error("Team member data contains duplicate IDs. Please reset the demo data.");
+            throw new Error("Team data contains duplicate IDs.");
         }
     }
 
-    function saveMembers(members) {
-        validateMembers(members);
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
-        window.dispatchEvent(new CustomEvent("limat:team-updated"));
-    }
-
-    function getMembers() {
-        const saved = window.localStorage.getItem(STORAGE_KEY);
-        if (saved === null) {
-            saveMembers(SAMPLE_MEMBERS);
-            return SAMPLE_MEMBERS.map(function (member) { return Object.assign({}, member); });
-        }
-
-        let members;
-        try {
-            members = JSON.parse(saved);
-        } catch (error) {
-            throw new Error("Saved team data could not be read. Please reset the demo data.");
-        }
-
+    async function getMembers() {
+        const members = await window.LimatApi.request("/api/team");
         validateMembers(members);
         return members;
     }
 
-    function resetMembers() {
-        saveMembers(SAMPLE_MEMBERS);
+    async function saveMember(member, editing) {
+        const path = editing ? "/api/admin/team/" + encodeURIComponent(member.id) : "/api/admin/team";
+        const result = await window.LimatApi.request(path, {
+            method: editing ? "PUT" : "POST",
+            body: JSON.stringify(member)
+        });
+        return result.member;
+    }
+
+    async function deleteMember(id) {
+        await window.LimatApi.request("/api/admin/team/" + encodeURIComponent(id), {
+            method: "DELETE"
+        });
+    }
+
+    async function resetMembers() {
+        const result = await window.LimatApi.request("/api/admin/team/reset", { method: "POST" });
+        validateMembers(result.members);
+        return result.members;
+    }
+
+    function readLegacyMembers() {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved === null) return [];
+        try {
+            const members = JSON.parse(saved);
+            if (!Array.isArray(members)) throw new Error("not-an-array");
+            return members;
+        } catch (error) {
+            throw new Error("The saved browser team data could not be read. Keep this browser data and contact support before importing.");
+        }
     }
 
     window.LimatTeamStore = Object.freeze({
         getMembers: getMembers,
-        saveMembers: saveMembers,
-        resetMembers: resetMembers
+        saveMember: saveMember,
+        deleteMember: deleteMember,
+        resetMembers: resetMembers,
+        readLegacyMembers: readLegacyMembers
     });
 }());

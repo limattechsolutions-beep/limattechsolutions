@@ -167,10 +167,11 @@
         }
     }
 
-    function refreshProjects() {
+    async function refreshProjects() {
         try {
-            projects = window.LimatProjectStore.getProjects();
+            projects = await window.LimatProjectStore.getProjects();
             renderProjects();
+            setStatus("", false);
         } catch (error) {
             setStatus(error.message, true);
         }
@@ -208,18 +209,17 @@
         cancelButton.hidden = true;
     }
 
-    function deleteProject(id) {
+    async function deleteProject(id) {
         const project = projects.find(function (item) { return item.id === id; });
-        if (!project || !window.confirm(`Delete "${project.name}" from the portfolio?`)) {
+        if (!project || !window.confirm(`Delete "${project.name}" from the shared portfolio?`)) {
             return;
         }
         try {
-            const updated = projects.filter(function (item) { return item.id !== id; });
-            window.LimatProjectStore.saveProjects(updated);
-            projects = updated;
+            await window.LimatProjectStore.deleteProject(id);
+            projects = projects.filter(function (item) { return item.id !== id; });
             renderProjects();
             if (editingId === id) clearForm();
-            setStatus(`"${project.name}" was removed from the demo portfolio.`, false);
+            setStatus(`"${project.name}" was removed from the shared portfolio.`, false);
         } catch (error) {
             setStatus(error.message, true);
         }
@@ -306,7 +306,7 @@
         saveButton.disabled = true;
         saveButton.setAttribute("aria-busy", "true");
         try {
-            const image = selectedFile ? await readImage(selectedFile) : existing ? existing.image : "";
+            const image = selectedFile ? await readImage(selectedFile) : null;
             const project = {
                 id: editingId || `project-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
                 name: nameInput.value.trim(),
@@ -317,21 +317,16 @@
                 achievements: lines(achievementsInput.value),
                 image: image
             };
-            const updated = editingId
-                ? projects.map(function (item) { return item.id === editingId ? project : item; })
-                : projects.concat(project);
-
-            window.LimatProjectStore.saveProjects(updated);
-            projects = updated;
+            const savedProject = await window.LimatProjectStore.saveProject(project, Boolean(editingId));
+            projects = editingId
+                ? projects.map(function (item) { return item.id === editingId ? savedProject : item; })
+                : projects.concat(savedProject);
             renderProjects();
             const action = editingId ? "updated" : "added";
             clearForm();
-            setStatus(`Project ${action}. Changes are saved in this browser only.`, false);
+            setStatus(`Project ${action} in the shared website data.`, false);
         } catch (error) {
-            const message = error && error.name === "QuotaExceededError"
-                ? "Browser storage is full. Remove demo entries or use smaller images before saving."
-                : (error.message || "The project could not be saved.");
-            setStatus(message, true);
+            setStatus(error.message || "The project could not be saved.", true);
         } finally {
             saveButton.disabled = false;
             saveButton.removeAttribute("aria-busy");
@@ -339,27 +334,21 @@
     });
 
     cancelButton.addEventListener("click", clearForm);
-    resetButton.addEventListener("click", function () {
-        if (!window.confirm("Reset the demo portfolio to its original empty sample data? Current browser-only projects will be removed.")) {
+    resetButton.addEventListener("click", async function () {
+        if (!window.confirm("Remove every project from the shared portfolio? This affects the website for every visitor.")) {
             return;
         }
         try {
-            window.LimatProjectStore.resetProjects();
-            projects = window.LimatProjectStore.getProjects();
+            projects = await window.LimatProjectStore.resetProjects();
             renderProjects();
             clearForm();
-            setStatus("The demo portfolio has been reset.", false);
+            setStatus("The portfolio has been reset online.", false);
         } catch (error) {
             setStatus(error.message, true);
         }
     });
 
-    window.addEventListener("storage", function (event) {
-        if (event.key === "limat-portfolio-projects-demo-v1") {
-            refreshProjects();
-        }
-    });
-    window.addEventListener("limat:projects-updated", refreshProjects);
-
+    window.addEventListener("limat:admin-authenticated", refreshProjects);
+    window.addEventListener("limat:shared-content-updated", refreshProjects);
     refreshProjects();
 }());

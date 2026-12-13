@@ -101,9 +101,9 @@
         }
     }
 
-    function refreshMembers() {
+    async function refreshMembers() {
         try {
-            members = window.LimatTeamStore.getMembers();
+            members = await window.LimatTeamStore.getMembers();
             renderMembers();
             updatePreview();
             setStatus("", false);
@@ -149,21 +149,20 @@
         updatePreview();
     }
 
-    function deleteMember(id) {
+    async function deleteMember(id) {
         const member = members.find(function (item) { return item.id === id; });
-        if (!member || !window.confirm(`Delete ${member.name} from the team?`)) {
+        if (!member || !window.confirm(`Delete ${member.name} from the shared team list?`)) {
             return;
         }
 
         try {
-            const updated = members.filter(function (item) { return item.id !== id; });
-            window.LimatTeamStore.saveMembers(updated);
-            members = updated;
+            await window.LimatTeamStore.deleteMember(id);
+            members = members.filter(function (item) { return item.id !== id; });
             renderMembers();
             if (editingId === id) {
                 clearForm();
             }
-            setStatus(`${member.name} was removed from the demo team list.`, false);
+            setStatus(`${member.name} was removed from the shared team list.`, false);
         } catch (error) {
             setStatus(error.message, true);
         }
@@ -240,7 +239,7 @@
                 throw new Error("The team member being edited is no longer available. Refresh the list and try again.");
             }
 
-            const image = selectedFile ? await readPhoto(selectedFile) : existing ? existing.image : "";
+            const image = selectedFile ? await readPhoto(selectedFile) : null;
             const member = {
                 id: editingId || `member-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
                 name: nameInput.value.trim(),
@@ -248,16 +247,14 @@
                 description: descriptionInput.value.trim(),
                 image: image
             };
-            const updated = editingId
-                ? members.map(function (item) { return item.id === editingId ? member : item; })
-                : members.concat(member);
-
-            window.LimatTeamStore.saveMembers(updated);
-            members = updated;
+            const savedMember = await window.LimatTeamStore.saveMember(member, Boolean(editingId));
+            members = editingId
+                ? members.map(function (item) { return item.id === editingId ? savedMember : item; })
+                : members.concat(savedMember);
             renderMembers();
             const action = editingId ? "updated" : "added";
             clearForm();
-            setStatus(`Team member ${action}. Changes are saved in this browser only.`, false);
+            setStatus(`Team member ${action} in the shared website data.`, false);
         } catch (error) {
             setStatus(error.message || "The team member could not be saved.", true);
         } finally {
@@ -268,27 +265,21 @@
 
     cancelButton.addEventListener("click", clearForm);
 
-    resetButton.addEventListener("click", function () {
-        if (!window.confirm("Reset the demo list to the original sample team members? Your current browser-only changes will be replaced.")) {
+    resetButton.addEventListener("click", async function () {
+        if (!window.confirm("Reset the shared team list to the original sample members? This replaces the online list for every visitor.")) {
             return;
         }
         try {
-            window.LimatTeamStore.resetMembers();
-            members = window.LimatTeamStore.getMembers();
+            members = await window.LimatTeamStore.resetMembers();
             renderMembers();
             clearForm();
-            setStatus("The demo sample team members have been restored.", false);
+            setStatus("The sample team members have been restored online.", false);
         } catch (error) {
             setStatus(error.message, true);
         }
     });
 
-    window.addEventListener("storage", function (event) {
-        if (event.key === "limat-team-members-demo-v1") {
-            refreshMembers();
-        }
-    });
-    window.addEventListener("limat:team-updated", refreshMembers);
-
+    window.addEventListener("limat:admin-authenticated", refreshMembers);
+    window.addEventListener("limat:shared-content-updated", refreshMembers);
     refreshMembers();
 }());

@@ -2,11 +2,13 @@
 
 The website uses Pages Functions for shared Team and Collections content. D1 stores text and ordering; the private R2 bucket stores uploaded images.
 
-## 1. Push the Functions code
+## 1. Deploy as a Pages project
 
-Keep the Pages project configured for no framework, no build command, and the repository root (`.`) as the output directory. Pages detects the `functions/` directory when it deploys the repository.
+This repository must deploy as **Cloudflare Pages**, not as a Worker. In particular, do not use `npx wrangler deploy`: that deploy command targets Workers and will fail when it finds both the Pages `functions/` directory and the site's static files at the repository root.
 
-Commit and push the code to the production branch. Wait for the deployment to finish before adding bindings.
+If the build log says `Executing user deploy command: npx wrangler deploy`, the repository is connected to a Workers build. Create or use a **Pages** project connected to this GitHub repository instead. In that Pages project's build settings, select no framework, leave the build command empty, and set the output directory to `.`. Pages will detect and deploy the root `functions/` directory together with the static site.
+
+Commit and push the code to the production branch. Wait for the Pages deployment to finish before adding bindings.
 
 ## 2. Create the D1 schema
 

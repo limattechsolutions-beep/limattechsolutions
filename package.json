@@ -2,6 +2,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build:worker-functions": "wrangler pages functions build functions --outdir=./.wrangler/pages-build --compatibility-date=2026-12-13"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
   }
 }

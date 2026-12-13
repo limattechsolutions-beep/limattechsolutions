@@ -1,37 +1,24 @@
 # Cloudflare shared-content setup
 
-The website uses Pages Functions for shared Team and Collections content. D1 stores text and ordering; the private R2 bucket stores uploaded images.
+The Git-connected Cloudflare project is deploying as a **Worker**. This repository now compiles its Pages Functions into a Worker before deployment and serves the site's static files from that Worker. D1 stores team/project text, and the private R2 bucket stores uploaded images.
 
-## 1. Deploy as a Pages project
+## 1. Keep using the existing Git-connected Worker
 
-This repository must deploy as **Cloudflare Pages**, not as a Worker. In particular, do not use `npx wrangler deploy`: that deploy command targets Workers and will fail when it finds both the Pages `functions/` directory and the site's static files at the repository root.
+Do not create another application. Keep the existing Git repository connection and deploy command (`npx wrangler deploy`). The root `wrangler.jsonc` configures the Worker and runs the Pages Functions compiler automatically during deployment.
 
-If the build log says `Executing user deploy command: npx wrangler deploy`, the repository is connected to a Workers build. Create or use a **Pages** project connected to this GitHub repository instead. In that Pages project's build settings, select no framework, leave the build command empty, and set the output directory to `.`. Pages will detect and deploy the root `functions/` directory together with the static site.
+The Worker name in `wrangler.jsonc` is `limattechsolutions`. It must match the Worker name shown in Cloudflare. If Cloudflare shows a different name, update the `name` in `wrangler.jsonc` to match before deploying.
 
-Commit and push the code to the production branch. Wait for the Pages deployment to finish before adding bindings.
+Commit and push these changes to the production branch. Wait for the Worker deployment to complete.
 
 ## 2. Create the D1 schema
 
 In Cloudflare, open **Storage & databases → D1 → `limattech-content` → Console**. Run the SQL in [`migrations/0001_init.sql`](./migrations/0001_init.sql) once. This creates the tables used by the API and login rate limiter.
 
-Do not run this migration against the other website's database.
+The Worker is configured to bind to `limattech-content` using the database ID provided for this site. Do not change it to the other website's database.
 
-## 3. Add production bindings
+## 3. Set admin secrets on the Worker
 
-Open **Workers & Pages → your Pages project → Settings → Bindings** and add these production bindings:
-
-| Binding type | Variable name | Resource |
-| --- | --- | --- |
-| D1 database | `DB` | `limattech-content` |
-| R2 bucket | `MEDIA` | `limattech-media` |
-
-Keep the bucket private. The Pages Function serves only the image objects referenced by the public content API.
-
-Save the bindings and redeploy the Pages project.
-
-## 4. Set admin secrets
-
-In the Pages project settings, add these **Production Secrets** under **Variables and Secrets**:
+Open **Workers & Pages → `limattechsolutions` → Settings → Variables and Secrets**. Add these as **secrets**, not plain text variables:
 
 - `ADMIN_PASSWORD`: choose a unique, random password with at least 16 characters.
 - `SESSION_SECRET`: generate a random value of at least 32 characters on your Windows computer. In PowerShell:
@@ -46,18 +33,18 @@ $rng.Dispose()
 
 Paste the printed value directly into Cloudflare's `SESSION_SECRET` secret field. Do not put either value in source code, GitHub, or this document. Do not send either value in chat.
 
-Save the secrets and redeploy once more.
+Save the secrets, then trigger a new deployment by pushing a commit (or use the Worker project's redeploy option).
 
-## 5. Import this browser's existing content
+## 4. Import this browser's existing content
 
-Open `/admin.html` on the deployed `pages.dev` address and sign in with `ADMIN_PASSWORD`. The page offers a one-time import if it finds the old localStorage content in this same browser. Confirm the counts, then click **Import once**. The old browser data is retained as a backup.
+Open `/admin.html` on the deployed site and sign in with `ADMIN_PASSWORD`. If this browser has the old localStorage content, the page offers a one-time import. Confirm the counts, then click **Import once**. The browser data remains as a backup.
 
-The import is one-time and refuses to overwrite content already present in D1. It cannot retrieve entries stored in another browser or device.
+The import refuses to overwrite content already present in D1. It cannot retrieve entries stored in another browser or device.
 
-## 6. Verify
+## 5. Verify
 
 1. Add a test team member and project in Admin.
 2. Open the public Team and Collections pages in a private/incognito window. The new entries should appear there too.
 3. Confirm signing out prevents admin write requests.
 
-The included tests run with `npm test`. Cloudflare D1 and R2 bindings must be configured in the Pages project for deployed API requests to work.
+Run the local checks with `npm test` and `npm run build:worker-functions`. The production Worker uses the `DB` and `MEDIA` bindings declared in `wrangler.jsonc`.

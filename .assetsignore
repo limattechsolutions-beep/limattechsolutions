@@ -1,0 +1,16 @@
+**/.git
+**/.github
+**/.vscode
+**/node_modules
+**/.wrangler
+**/dist
+apps-script/**
+functions/**
+migrations/**
+tests/**
+CLOUDFLARE_SETUP.md
+package.json
+package-lock.json
+bun.lock
+bun.lockb
+wrangler.jsonc

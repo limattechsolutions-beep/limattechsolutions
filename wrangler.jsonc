@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "limattechsolutions",
+  "main": "./.wrangler/pages-build/index.js",
+  "compatibility_date": "2026-12-13",
+  "keep_vars": true,
+  "build": {
+    "command": "npm run build:worker-functions"
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "limattech-content",
+      "database_id": "acb9d0f7-93cb-4eeb-a4af-35232944d9f2"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "limattech-media"
+    }
+  ]
+}

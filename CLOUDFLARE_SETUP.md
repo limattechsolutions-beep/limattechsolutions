@@ -20,7 +20,8 @@ The Worker is configured to bind to `limattech-content` using the database ID pr
 
 Open **Workers & Pages → `limattechsolutions` → Settings → Variables and Secrets**. Add these as **secrets**, not plain text variables:
 
-- `ADMIN_PASSWORD`: choose a unique, random password with at least 16 characters.
+- `ADMIN_EMAIL`: the email address you will use to sign in.
+- `ADMIN_PASSWORD`: choose a unique password with at least 16 characters.
 - `SESSION_SECRET`: generate a random value of at least 32 characters on your Windows computer. In PowerShell:
 
 ```powershell
@@ -31,9 +32,13 @@ $rng.GetBytes($bytes)
 $rng.Dispose()
 ```
 
-Paste the printed value directly into Cloudflare's `SESSION_SECRET` secret field. Do not put either value in source code, GitHub, or this document. Do not send either value in chat.
+Paste the printed value directly into Cloudflare's `SESSION_SECRET` secret field. It is an internal signing key, not your login password; generate and save it once. Do not put these values in source code, GitHub, or this document. Do not send them in chat.
 
 Save the secrets, then trigger a new deployment by pushing a commit (or use the Worker project's redeploy option).
+
+### If you forget your password
+
+The admin page's **Forgot password?** instructions explain the manual recovery process. In Cloudflare, change `ADMIN_PASSWORD` and replace `SESSION_SECRET` with a newly generated value, then redeploy. Changing `SESSION_SECRET` invalidates existing admin sessions. This project does not send password-reset emails.
 
 ## 4. Import this browser's existing content
 

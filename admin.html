@@ -29,6 +29,10 @@
             <h1 id="adminLoginTitle">Admin <span>Sign in</span></h1>
             <p>Sign in to manage shared website content.</p>
             <form id="adminLoginForm">
+                <label class="admin-field" for="adminEmail">
+                    <span>Admin email</span>
+                    <input id="adminEmail" name="email" type="email" autocomplete="username" required>
+                </label>
                 <label class="admin-field" for="adminPassword">
                     <span>Admin password</span>
                     <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
@@ -36,6 +40,10 @@
                 <button class="primary-btn admin-submit" id="adminLoginButton" type="submit">Sign in</button>
                 <p class="admin-login__status" id="adminLoginStatus" role="status" aria-live="polite" hidden></p>
             </form>
+            <details class="admin-recovery">
+                <summary>Forgot password?</summary>
+                <p>For security, reset access in Cloudflare: open <strong>Workers &amp; Pages → limattechsolutions → Settings → Variables and Secrets</strong>, change the <code>ADMIN_PASSWORD</code> secret, and replace <code>SESSION_SECRET</code> with a new random value to sign out all active sessions. Save the secrets and redeploy the Worker. Then sign in with your configured email and new password.</p>
+            </details>
         </section>
 
         <section class="admin-view admin-dashboard" id="adminDashboard" aria-labelledby="adminTitle">

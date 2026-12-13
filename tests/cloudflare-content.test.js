@@ -3,6 +3,7 @@ import test from "node:test";
 import { createSessionCookie, hasAdminSession } from "../functions/_shared/auth.js";
 import { normalizeProject, normalizeMember, parseImageDataUrl } from "../functions/_shared/content.js";
 import { HttpError, requireSameOrigin } from "../functions/_shared/http.js";
+import { onRequestPost as login } from "../functions/api/auth/login.js";
 
 const image = "data:image/png;base64,AA==";
 
@@ -17,6 +18,39 @@ function validProject(overrides = {}) {
         achievements: [],
         image: image
     }, overrides);
+}
+
+function loginEnvironment(overrides = {}) {
+    const db = {
+        prepare: function (query) {
+            return {
+                bind: function () {
+                    if (query.includes("RETURNING attempts")) {
+                        return { first: async function () { return { attempts: 1 }; } };
+                    }
+                    return { run: async function () { return { meta: { changes: 1 } }; } };
+                }
+            };
+        }
+    };
+    return Object.assign({
+        DB: db,
+        ADMIN_EMAIL: "owner@example.com",
+        ADMIN_PASSWORD: "a-secure-password-at-least-16",
+        SESSION_SECRET: "s".repeat(48)
+    }, overrides);
+}
+
+function loginRequest(credentials) {
+    return new Request("https://site.pages.dev/api/auth/login", {
+        method: "POST",
+        headers: {
+            Origin: "https://site.pages.dev",
+            "Content-Type": "application/json",
+            "CF-Connecting-IP": "192.0.2.1"
+        },
+        body: JSON.stringify(credentials)
+    });
 }
 
 test("valid project input is normalized for storage", function () {
@@ -98,4 +132,36 @@ test("write requests must come from the site's own origin", function () {
     assert.throws(function () {
         requireSameOrigin(request);
     }, HttpError);
+});
+
+test("admin login requires the configured email and password", async function () {
+    const env = loginEnvironment();
+    const success = await login({
+        request: loginRequest({ email: " OWNER@EXAMPLE.COM ", password: env.ADMIN_PASSWORD }),
+        env: env
+    });
+    assert.equal(success.status, 200);
+    assert.match(success.headers.get("Set-Cookie"), /limat_admin_session=/);
+
+    const wrongEmail = await login({
+        request: loginRequest({ email: "other@example.com", password: env.ADMIN_PASSWORD }),
+        env: loginEnvironment()
+    });
+    assert.equal(wrongEmail.status, 401);
+    assert.deepEqual(await wrongEmail.json(), { error: "The email or password is incorrect." });
+
+    const wrongPassword = await login({
+        request: loginRequest({ email: "owner@example.com", password: "wrong-password" }),
+        env: loginEnvironment()
+    });
+    assert.equal(wrongPassword.status, 401);
+});
+
+test("admin login reports missing email configuration", async function () {
+    const response = await login({
+        request: loginRequest({ email: "owner@example.com", password: "a-secure-password-at-least-16" }),
+        env: loginEnvironment({ ADMIN_EMAIL: "" })
+    });
+    assert.equal(response.status, 503);
+    assert.match((await response.json()).error, /ADMIN_EMAIL/);
 });

@@ -2,6 +2,7 @@
     "use strict";
 
     const form = document.getElementById("adminLoginForm");
+    const emailInput = document.getElementById("adminEmail");
     const passwordInput = document.getElementById("adminPassword");
     const status = document.getElementById("adminLoginStatus");
     const submitButton = document.getElementById("adminLoginButton");
@@ -31,8 +32,12 @@
         try {
             await window.LimatApi.request("/api/auth/login", {
                 method: "POST",
-                body: JSON.stringify({ password: passwordInput.value })
+                body: JSON.stringify({
+                    email: emailInput.value,
+                    password: passwordInput.value
+                })
             });
+            emailInput.value = "";
             passwordInput.value = "";
             setAuthenticated(true);
         } catch (error) {

@@ -41,10 +41,22 @@ async function recordAttempt(db, ipHash) {
     return result.attempts;
 }
 
+function normalizeEmail(value) {
+    return typeof value === "string" ? value.trim().toLowerCase() : "";
+}
+
+function isValidEmail(value) {
+    return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
 export async function onRequestPost({ request, env }) {
     try {
         requireSameOrigin(request);
         const db = requireDatabase(env);
+        const adminEmail = normalizeEmail(env.ADMIN_EMAIL);
+        if (!isValidEmail(adminEmail)) {
+            throw new HttpError(503, "Admin login is not configured. Set a valid ADMIN_EMAIL secret in Cloudflare.");
+        }
         if (typeof env.ADMIN_PASSWORD !== "string" || env.ADMIN_PASSWORD.length < 16) {
             throw new HttpError(503, "Admin login is not configured. Set a strong ADMIN_PASSWORD secret in Cloudflare.");
         }
@@ -60,9 +72,16 @@ export async function onRequestPost({ request, env }) {
         }
 
         const body = await readJson(request, 2048);
-        if (typeof body.password !== "string" || body.password.length > 256 ||
-            !await equalSecret(body.password, env.ADMIN_PASSWORD)) {
-            return json({ error: "The password is incorrect." }, 401);
+        const suppliedEmail = normalizeEmail(body.email);
+        const suppliedPassword = typeof body.password === "string" && body.password.length <= 256
+            ? body.password
+            : "";
+        const [emailMatches, passwordMatches] = await Promise.all([
+            equalSecret(suppliedEmail, adminEmail),
+            equalSecret(suppliedPassword, env.ADMIN_PASSWORD)
+        ]);
+        if (!emailMatches || !passwordMatches) {
+            return json({ error: "The email or password is incorrect." }, 401);
         }
 
         await db.prepare("DELETE FROM login_attempts WHERE ip_hash = ?1").bind(ipHash).run();

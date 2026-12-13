@@ -40,6 +40,24 @@
     display: none;
 }
 
+.admin-recovery {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.admin-recovery summary {
+    width: fit-content;
+    color: var(--blue);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.admin-recovery p {
+    margin: 8px 0 0;
+}
+
 body.admin-shell:not(.admin-authenticated) .admin-login {
     display: block;
 }

@@ -31,7 +31,7 @@ $rng.GetBytes($bytes)
 [System.Convert]::ToBase64String($bytes)
 $rng.Dispose()
 ```
-
+//easter egg
 Paste the printed value directly into Cloudflare's `SESSION_SECRET` secret field. It is an internal signing key, not your login password; generate and save it once. Do not put these values in source code, GitHub, or this document. Do not send them in chat.
 
 Save the secrets, then trigger a new deployment by pushing a commit (or use the Worker project's redeploy option).

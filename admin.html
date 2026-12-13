@@ -73,7 +73,7 @@
                             <h2 id="projectEditorTitle">Add a project</h2>
                         </div>
                     </div>
-                    <form id="projectForm">
+                    <form id="projectForm" novalidate>
                         <label class="admin-field">
                             <span>Project title</span>
                             <input id="projectName" name="name" type="text" maxlength="100" required>
@@ -110,9 +110,9 @@
                             <small>Enter one achievement per line.</small>
                         </label>
                         <label class="admin-field">
-                            <span>Project image</span>
+                            <span>Project image (required for new projects)</span>
                             <input id="projectImage" name="image" type="file" accept="image/jpeg,image/png,image/webp">
-                            <small>JPG, PNG, or WebP; maximum 400 KB. Leave empty when editing to keep the current image.</small>
+                            <small>JPG, PNG, or WebP; maximum 400 KB. When editing, leave empty to keep the current image.</small>
                         </label>
                         <div class="admin-form-actions">
                             <button class="primary-btn admin-submit" id="saveProjectButton" type="submit">Add project</button>

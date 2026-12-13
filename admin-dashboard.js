@@ -250,11 +250,13 @@
                 imageInput.reportValidity();
                 imageInput.setCustomValidity("");
                 imageInput.value = "";
+                setStatus("Choose a JPG, PNG, or WebP project image.", true);
             } else if (file.size > maxImageBytes) {
                 imageInput.setCustomValidity("Choose an image no larger than 400 KB.");
                 imageInput.reportValidity();
                 imageInput.setCustomValidity("");
                 imageInput.value = "";
+                setStatus("Choose a project image no larger than 400 KB.", true);
             }
         }
     });
@@ -262,13 +264,17 @@
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
         setStatus("", false);
-        if (!form.reportValidity()) return;
+        if (!form.reportValidity()) {
+            setStatus("Complete the required project fields and correct any invalid values.", true);
+            return;
+        }
 
         const selectedFile = imageInput.files[0];
         if (!editingId && !selectedFile) {
             imageInput.setCustomValidity("Choose a project image for the new project.");
             imageInput.reportValidity();
             imageInput.setCustomValidity("");
+            setStatus("Choose a project image for the new project.", true);
             return;
         }
 
